@@ -22,7 +22,7 @@ int main(cli::array<System::String^>^ args)
 
 	Application::EnableVisualStyles();
 	Application::SetCompatibleTextRenderingDefault(false);
-	Application::Run(gcnew ProyectoFinalUMG::Login(&authController));
+	Application::Run(gcnew ProyectoFinalUMG::Login(&authController, &db));
 
 	db.cerrarConexion();
 	return 0;

@@ -111,15 +111,6 @@
     <ClInclude Include="MyUserControl.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
-    <ClInclude Include="MenuAdmin.h">
-      <Filter>View\Admin</Filter>
-    </ClInclude>
-    <ClInclude Include="MenuEstudiante.h">
-      <Filter>View\Admin</Filter>
-    </ClInclude>
-    <ClInclude Include="MenuCatedratico.h">
-      <Filter>View\Admin</Filter>
-    </ClInclude>
     <ClInclude Include="Estudiante.h">
       <Filter>Model\Estudiante</Filter>
     </ClInclude>
@@ -128,6 +119,30 @@
     </ClInclude>
     <ClInclude Include="AsignacionEstudianteDAO.h">
       <Filter>Model\AsignacionEstudiante</Filter>
+    </ClInclude>
+    <ClInclude Include="CursoAsignado.h">
+      <Filter>Model\AsignacionEstudiante</Filter>
+    </ClInclude>
+    <ClInclude Include="Catedratico.h">
+      <Filter>Model\Catedratico</Filter>
+    </ClInclude>
+    <ClInclude Include="CatedraticoDAO.h">
+      <Filter>Model\Catedratico</Filter>
+    </ClInclude>
+    <ClInclude Include="AsignacionDocenteDAO.h">
+      <Filter>Model\AsignacionDocente</Filter>
+    </ClInclude>
+    <ClInclude Include="SeccionAsignadaDocente.h">
+      <Filter>Model\Catedratico</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuAdminView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuEstudianteView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuCatedraticoView.h">
+      <Filter>View\Admin</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -155,20 +170,26 @@
     <ClCompile Include="MyUserControl.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
-    <ClCompile Include="MenuAdmin.cpp">
-      <Filter>View\Admin</Filter>
-    </ClCompile>
-    <ClCompile Include="MenuEstudiante.cpp">
-      <Filter>View\Admin</Filter>
-    </ClCompile>
-    <ClCompile Include="MenuCatedratico.cpp">
-      <Filter>View\Admin</Filter>
-    </ClCompile>
     <ClCompile Include="EstudianteDAO.cpp">
       <Filter>Model\Estudiante</Filter>
     </ClCompile>
     <ClCompile Include="AsignacionEstudianteDAO.cpp">
       <Filter>Model\AsignacionEstudiante</Filter>
+    </ClCompile>
+    <ClCompile Include="CatedraticoDAO.cpp">
+      <Filter>Model\Catedratico</Filter>
+    </ClCompile>
+    <ClCompile Include="AsignacionDocenteDAO.cpp">
+      <Filter>Model\AsignacionDocente</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuAdminView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuEstudianteView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuCatedraticoView.cpp">
+      <Filter>View\Admin</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

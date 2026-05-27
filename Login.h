@@ -1,8 +1,12 @@
 #pragma once
 #include "../ProyectoFinalUMG/AuthController.h"
-#include "../ProyectoFinalUMG/MenuAdmin.h"
+#include "../ProyectoFinalUMG/MenuAdminView.h"
 #include "../ProyectoFinalUMG/MenuEstudiante.h"
 #include "../ProyectoFinalUMG/MenuCatedratico.h"
+#include "../ProyectoFinalUMG/dbConexion.h"
+#include "../ProyectoFinalUMG/MenuEstudianteView.h"
+#include "../ProyectoFinalUMG/MenuCatedraticoView.h"
+
 #include <msclr/marshal_cppstd.h>
 
 namespace ProyectoFinalUMG {
@@ -15,10 +19,11 @@ namespace ProyectoFinalUMG {
 	public ref class Login : public System::Windows::Forms::Form
 	{
 	public:
-		Login(AuthController* controller)
+		Login(AuthController* controller, dbConexion* conexion)
 		{
 			InitializeComponent();
 			authController = controller;
+			db = conexion;
 		}
 
 	protected:
@@ -32,6 +37,7 @@ namespace ProyectoFinalUMG {
 
 	private:
 		AuthController* authController;
+		dbConexion* db;
 		System::ComponentModel::Container^ components;
 
 		System::Windows::Forms::TextBox^ txtCorreo;
@@ -39,6 +45,7 @@ namespace ProyectoFinalUMG {
 		System::Windows::Forms::Label^ lblCorreo;
 		System::Windows::Forms::Label^ lblPassword;
 		System::Windows::Forms::Label^ label1;
+		System::Windows::Forms::PictureBox^ pictureBox1;
 		System::Windows::Forms::Button^ btnIngresar;
 
 #pragma region Windows Form Designer generated code
@@ -51,22 +58,24 @@ namespace ProyectoFinalUMG {
 			this->txtCorreo = (gcnew System::Windows::Forms::TextBox());
 			this->txtPassword = (gcnew System::Windows::Forms::TextBox());
 			this->btnIngresar = (gcnew System::Windows::Forms::Button());
+			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(36, 35);
+			this->label1->Location = System::Drawing::Point(137, 56);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(232, 13);
+			this->label1->Size = System::Drawing::Size(228, 13);
 			this->label1->TabIndex = 0;
-			this->label1->Text = L"BIENVENIDO - CONTROL DE USUARIO UMG";
+			this->label1->Text = L"BIENVENIDO - CONTROL DE CURSOS UMG";
 			this->label1->Click += gcnew System::EventHandler(this, &Login::label1_Click);
 			// 
 			// lblCorreo
 			// 
-			this->lblCorreo->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
+			this->lblCorreo->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Bold,
+				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
 			this->lblCorreo->ForeColor = System::Drawing::Color::Red;
 			this->lblCorreo->Location = System::Drawing::Point(36, 97);
 			this->lblCorreo->MaximumSize = System::Drawing::Size(100, 100);
@@ -110,9 +119,21 @@ namespace ProyectoFinalUMG {
 			this->btnIngresar->UseVisualStyleBackColor = true;
 			this->btnIngresar->Click += gcnew System::EventHandler(this, &Login::btnIngresar_Click);
 			// 
+			// pictureBox1
+			// 
+			this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
+			this->pictureBox1->Location = System::Drawing::Point(506, 97);
+			this->pictureBox1->Name = L"pictureBox1";
+			this->pictureBox1->Size = System::Drawing::Size(203, 187);
+			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pictureBox1->TabIndex = 6;
+			this->pictureBox1->TabStop = false;
+			this->pictureBox1->Click += gcnew System::EventHandler(this, &Login::pictureBox1_Click);
+			// 
 			// Login
 			// 
-			this->ClientSize = System::Drawing::Size(1089, 647);
+			this->ClientSize = System::Drawing::Size(974, 387);
+			this->Controls->Add(this->pictureBox1);
 			this->Controls->Add(this->label1);
 			this->Controls->Add(this->lblCorreo);
 			this->Controls->Add(this->txtCorreo);
@@ -123,6 +144,7 @@ namespace ProyectoFinalUMG {
 			this->Name = L"Login";
 			this->Text = L"Control UMG-Login";
 			this->Load += gcnew System::EventHandler(this, &Login::Login_Load);
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 		}
@@ -139,17 +161,17 @@ namespace ProyectoFinalUMG {
 
 			if (acceso) {
 				if (usuarioAutenticado.rol == "ADMIN") {
-					ProyectoFinalUMG::MenuAdmin^ menu = gcnew ProyectoFinalUMG::MenuAdmin(usuarioAutenticado);
+					ProyectoFinalUMG::MenuAdminView^ menu = gcnew ProyectoFinalUMG::MenuAdminView(usuarioAutenticado, db);		
 					menu->Show();
 					this->Hide();
 				}
 				else if (usuarioAutenticado.rol == "ESTUDIANTE") {
-					ProyectoFinalUMG::MenuEstudiante^ menu = gcnew ProyectoFinalUMG::MenuEstudiante(usuarioAutenticado);
+					ProyectoFinalUMG::MenuEstudianteView^ menu = gcnew ProyectoFinalUMG::MenuEstudianteView(usuarioAutenticado, db);	
 					menu->Show();
 					this->Hide();
 				}
 				else if (usuarioAutenticado.rol == "CATEDRATICO") {
-					ProyectoFinalUMG::MenuCatedratico^ menu = gcnew ProyectoFinalUMG::MenuCatedratico(usuarioAutenticado);
+					ProyectoFinalUMG::MenuCatedraticoView^ menu = gcnew ProyectoFinalUMG::MenuCatedraticoView(usuarioAutenticado, db);
 					menu->Show();
 					this->Hide();
 				}
@@ -182,6 +204,10 @@ namespace ProyectoFinalUMG {
 
 	private:
 		System::Void Login_Load(System::Object^ sender, System::EventArgs^ e) {
+		}
+
+	private:
+		System::Void pictureBox1_Click(System::Object^ sender, System::EventArgs^ e) {
 		}
 	};
 }

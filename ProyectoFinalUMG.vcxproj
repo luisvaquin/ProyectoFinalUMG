@@ -19,21 +19,32 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AsignacionDocenteDAO.h" />
     <ClInclude Include="AsignacionEstudianteDAO.h" />
     <ClInclude Include="AuthController.h" />
+    <ClInclude Include="Catedratico.h" />
+    <ClInclude Include="CatedraticoDAO.h" />
+    <ClInclude Include="CursoAsignado.h" />
     <ClInclude Include="dbConexion.h" />
     <ClInclude Include="Estudiante.h" />
     <ClInclude Include="EstudianteDAO.h" />
     <ClInclude Include="LoginConsole.h" />
-    <ClInclude Include="MenuAdmin.h" />
-    <ClInclude Include="MenuCatedratico.h" />
-    <ClInclude Include="MenuEstudiante.h" />
+    <ClInclude Include="MenuAdminView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="MenuCatedraticoView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="MenuEstudianteView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="MyForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="MyUserControl.h">
       <FileType>CppControl</FileType>
     </ClInclude>
+    <ClInclude Include="SeccionAsignadaDocente.h" />
     <ClInclude Include="Usuario.h" />
     <ClInclude Include="Login.h">
       <FileType>CppForm</FileType>
@@ -44,16 +55,18 @@
     <ClInclude Include="UsuarioDAO.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AsignacionDocenteDAO.cpp" />
     <ClCompile Include="AsignacionEstudianteDAO.cpp" />
     <ClCompile Include="AuthController.cpp" />
+    <ClCompile Include="CatedraticoDAO.cpp" />
     <ClCompile Include="dbConexion.cpp" />
     <ClCompile Include="EstudianteDAO.cpp" />
     <ClCompile Include="Login.cpp" />
     <ClCompile Include="LoginConsole.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="MenuAdmin.cpp" />
-    <ClCompile Include="MenuCatedratico.cpp" />
-    <ClCompile Include="MenuEstudiante.cpp" />
+    <ClCompile Include="MenuAdminView.cpp" />
+    <ClCompile Include="MenuCatedraticoView.cpp" />
+    <ClCompile Include="MenuEstudianteView.cpp" />
     <ClCompile Include="MyForm.cpp" />
     <ClCompile Include="MyUserControl.cpp" />
     <ClCompile Include="UsuarioDAO.cpp" />
@@ -71,6 +84,15 @@
   <ItemGroup>
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MenuAdminView.resx">
+      <DependentUpon>MenuAdminView.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MenuCatedraticoView.resx">
+      <DependentUpon>MenuCatedraticoView.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MenuEstudianteView.resx">
+      <DependentUpon>MenuEstudianteView.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MyForm.resx">
       <DependentUpon>MyForm.h</DependentUpon>
