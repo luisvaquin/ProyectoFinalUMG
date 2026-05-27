@@ -1,0 +1,2 @@
+ref class main{
+};

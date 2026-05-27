@@ -22,5 +22,158 @@
     <Filter Include="View">
       <UniqueIdentifier>{619bfa64-eaa9-4c4a-a56a-90fb32ba94a2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="View\Login">
+      <UniqueIdentifier>{86bdc505-4fdf-4e34-a490-4e0fbe96acbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\User">
+      <UniqueIdentifier>{80a7de0d-c85c-4886-a43b-e40abcb18ea6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Controller\controllerUsuario">
+      <UniqueIdentifier>{bea8d41e-4a4a-4197-81b0-19210506fa01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\Estudiante">
+      <UniqueIdentifier>{4e99d53c-089f-425a-b0fb-5a0765a6a561}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\Catedratico">
+      <UniqueIdentifier>{7db0e89d-ded3-4707-9832-47ce5ec28e5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\Facultad">
+      <UniqueIdentifier>{8096eeb4-1fcd-4139-bc90-78691c81e3f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\Carrera">
+      <UniqueIdentifier>{7f9602e8-9e3b-484f-9392-0387dfe896da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\Curso">
+      <UniqueIdentifier>{7f634107-0f28-4747-97f9-e37d083cc514}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\Seccion">
+      <UniqueIdentifier>{8a3f6d11-72a6-495f-abde-263dd2d3ba00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\AsignacionDocente">
+      <UniqueIdentifier>{0673728c-290f-40e9-8187-5e6c1c4a34fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\AsignacionEstudiante">
+      <UniqueIdentifier>{f467fbb8-57eb-436e-8e01-d74a4aeac7b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\Actividad">
+      <UniqueIdentifier>{5e1a6cc0-5a83-422a-a674-5cea32d8061a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model\NotaActividad">
+      <UniqueIdentifier>{6a1e8900-e45c-4e38-83b4-f018d9d339fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Controller\controllerAdmin">
+      <UniqueIdentifier>{b4375bac-c01c-4892-8385-cb59c3dfbd0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Controller\controllerEstudiante">
+      <UniqueIdentifier>{d87938a1-725a-49ef-972a-69e16b3ed071}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Controller\controllerCatedratico">
+      <UniqueIdentifier>{f8c7e485-7219-47ac-a252-c22a0a79f43f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="View\Admin">
+      <UniqueIdentifier>{fe388e88-87b5-4e73-a286-6db03c8083fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="View\Estudiante">
+      <UniqueIdentifier>{90793b01-7bfe-4fa2-9034-8b6371acbf46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="View\Catedratico">
+      <UniqueIdentifier>{39148ac1-aaf5-4603-a77d-680a1be0dd2c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="main.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="Login.h">
+      <Filter>View\Login</Filter>
+    </ClInclude>
+    <ClInclude Include="Usuario.h">
+      <Filter>Model\User</Filter>
+    </ClInclude>
+    <ClInclude Include="UsuarioDAO.h">
+      <Filter>Model\User</Filter>
+    </ClInclude>
+    <ClInclude Include="AuthController.h">
+      <Filter>Controller\controllerUsuario</Filter>
+    </ClInclude>
+    <ClInclude Include="dbConexion.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="LoginConsole.h">
+      <Filter>View\Login</Filter>
+    </ClInclude>
+    <ClInclude Include="MyForm.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="MyUserControl.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuAdmin.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuEstudiante.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuCatedratico.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="Estudiante.h">
+      <Filter>Model\Estudiante</Filter>
+    </ClInclude>
+    <ClInclude Include="EstudianteDAO.h">
+      <Filter>Model\Estudiante</Filter>
+    </ClInclude>
+    <ClInclude Include="AsignacionEstudianteDAO.h">
+      <Filter>Model\AsignacionEstudiante</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="dbConexion.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="Login.cpp">
+      <Filter>View\Login</Filter>
+    </ClCompile>
+    <ClCompile Include="UsuarioDAO.cpp">
+      <Filter>Model\User</Filter>
+    </ClCompile>
+    <ClCompile Include="AuthController.cpp">
+      <Filter>Controller\controllerUsuario</Filter>
+    </ClCompile>
+    <ClCompile Include="LoginConsole.cpp">
+      <Filter>View\Login</Filter>
+    </ClCompile>
+    <ClCompile Include="MyForm.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="MyUserControl.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuAdmin.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuEstudiante.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuCatedratico.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="EstudianteDAO.cpp">
+      <Filter>Model\Estudiante</Filter>
+    </ClCompile>
+    <ClCompile Include="AsignacionEstudianteDAO.cpp">
+      <Filter>Model\AsignacionEstudiante</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="ProyectoFinalUMG.rc">
+      <Filter>Archivos de recursos</Filter>
+    </ResourceCompile>
   </ItemGroup>
 </Project>
