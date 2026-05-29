@@ -1,12 +1,10 @@
 #pragma once
 #include "../ProyectoFinalUMG/AuthController.h"
-#include "../ProyectoFinalUMG/MenuAdminView.h"
-#include "../ProyectoFinalUMG/MenuEstudiante.h"
-#include "../ProyectoFinalUMG/MenuCatedratico.h"
+#include "../ProyectoFinalUMG/Usuario.h"
 #include "../ProyectoFinalUMG/dbConexion.h"
+#include "../ProyectoFinalUMG/MenuAdminView.h"
 #include "../ProyectoFinalUMG/MenuEstudianteView.h"
 #include "../ProyectoFinalUMG/MenuCatedraticoView.h"
-
 #include <msclr/marshal_cppstd.h>
 
 namespace ProyectoFinalUMG {
@@ -38,176 +36,138 @@ namespace ProyectoFinalUMG {
 	private:
 		AuthController* authController;
 		dbConexion* db;
-		System::ComponentModel::Container^ components;
 
-		System::Windows::Forms::TextBox^ txtCorreo;
-		System::Windows::Forms::TextBox^ txtPassword;
+		System::ComponentModel::Container^ components;
 		System::Windows::Forms::Label^ lblCorreo;
 		System::Windows::Forms::Label^ lblPassword;
-		System::Windows::Forms::Label^ label1;
-		System::Windows::Forms::PictureBox^ pictureBox1;
-		System::Windows::Forms::Button^ btnIngresar;
+		System::Windows::Forms::TextBox^ txtCorreo;
+		System::Windows::Forms::TextBox^ txtPassword;
+		System::Windows::Forms::Button^ btnLogin;
+		System::Windows::Forms::Label^ lblTitulo;
 
 #pragma region Windows Form Designer generated code
 		void InitializeComponent(void)
 		{
-			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(Login::typeid));
-			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->lblCorreo = (gcnew System::Windows::Forms::Label());
 			this->lblPassword = (gcnew System::Windows::Forms::Label());
 			this->txtCorreo = (gcnew System::Windows::Forms::TextBox());
 			this->txtPassword = (gcnew System::Windows::Forms::TextBox());
-			this->btnIngresar = (gcnew System::Windows::Forms::Button());
-			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
+			this->btnLogin = (gcnew System::Windows::Forms::Button());
+			this->lblTitulo = (gcnew System::Windows::Forms::Label());
 			this->SuspendLayout();
 			// 
-			// label1
+			// lblTitulo
 			// 
-			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(137, 56);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(228, 13);
-			this->label1->TabIndex = 0;
-			this->label1->Text = L"BIENVENIDO - CONTROL DE CURSOS UMG";
-			this->label1->Click += gcnew System::EventHandler(this, &Login::label1_Click);
+			this->lblTitulo->AutoSize = true;
+			this->lblTitulo->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Bold));
+			this->lblTitulo->Location = System::Drawing::Point(110, 35);
+			this->lblTitulo->Name = L"lblTitulo";
+			this->lblTitulo->Size = System::Drawing::Size(150, 26);
+			this->lblTitulo->TabIndex = 0;
+			this->lblTitulo->Text = L"Iniciar Sesion";
 			// 
 			// lblCorreo
 			// 
-			this->lblCorreo->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Bold,
-				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
-			this->lblCorreo->ForeColor = System::Drawing::Color::Red;
-			this->lblCorreo->Location = System::Drawing::Point(36, 97);
-			this->lblCorreo->MaximumSize = System::Drawing::Size(100, 100);
+			this->lblCorreo->AutoSize = true;
+			this->lblCorreo->Location = System::Drawing::Point(55, 105);
 			this->lblCorreo->Name = L"lblCorreo";
-			this->lblCorreo->Size = System::Drawing::Size(100, 20);
+			this->lblCorreo->Size = System::Drawing::Size(41, 13);
 			this->lblCorreo->TabIndex = 1;
 			this->lblCorreo->Text = L"Correo:";
-			this->lblCorreo->Click += gcnew System::EventHandler(this, &Login::lblCorreo_Click);
+			// 
+			// txtCorreo
+			// 
+			this->txtCorreo->Location = System::Drawing::Point(55, 125);
+			this->txtCorreo->Name = L"txtCorreo";
+			this->txtCorreo->Size = System::Drawing::Size(250, 20);
+			this->txtCorreo->TabIndex = 2;
 			// 
 			// lblPassword
 			// 
 			this->lblPassword->AutoSize = true;
-			this->lblPassword->Location = System::Drawing::Point(36, 145);
+			this->lblPassword->Location = System::Drawing::Point(55, 165);
 			this->lblPassword->Name = L"lblPassword";
-			this->lblPassword->Size = System::Drawing::Size(64, 13);
+			this->lblPassword->Size = System::Drawing::Size(56, 13);
 			this->lblPassword->TabIndex = 3;
-			this->lblPassword->Text = L"Contrasena:";
-			// 
-			// txtCorreo
-			// 
-			this->txtCorreo->Location = System::Drawing::Point(140, 97);
-			this->txtCorreo->Name = L"txtCorreo";
-			this->txtCorreo->Size = System::Drawing::Size(332, 20);
-			this->txtCorreo->TabIndex = 2;
+			this->lblPassword->Text = L"Password:";
 			// 
 			// txtPassword
 			// 
-			this->txtPassword->Location = System::Drawing::Point(140, 142);
+			this->txtPassword->Location = System::Drawing::Point(55, 185);
 			this->txtPassword->Name = L"txtPassword";
-			this->txtPassword->Size = System::Drawing::Size(332, 20);
+			this->txtPassword->PasswordChar = '*';
+			this->txtPassword->Size = System::Drawing::Size(250, 20);
 			this->txtPassword->TabIndex = 4;
-			this->txtPassword->UseSystemPasswordChar = true;
 			// 
-			// btnIngresar
+			// btnLogin
 			// 
-			this->btnIngresar->Location = System::Drawing::Point(140, 190);
-			this->btnIngresar->Name = L"btnIngresar";
-			this->btnIngresar->Size = System::Drawing::Size(100, 30);
-			this->btnIngresar->TabIndex = 5;
-			this->btnIngresar->Text = L"Ingresar";
-			this->btnIngresar->UseVisualStyleBackColor = true;
-			this->btnIngresar->Click += gcnew System::EventHandler(this, &Login::btnIngresar_Click);
-			// 
-			// pictureBox1
-			// 
-			this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
-			this->pictureBox1->Location = System::Drawing::Point(506, 97);
-			this->pictureBox1->Name = L"pictureBox1";
-			this->pictureBox1->Size = System::Drawing::Size(203, 187);
-			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
-			this->pictureBox1->TabIndex = 6;
-			this->pictureBox1->TabStop = false;
-			this->pictureBox1->Click += gcnew System::EventHandler(this, &Login::pictureBox1_Click);
+			this->btnLogin->Location = System::Drawing::Point(115, 235);
+			this->btnLogin->Name = L"btnLogin";
+			this->btnLogin->Size = System::Drawing::Size(130, 35);
+			this->btnLogin->TabIndex = 5;
+			this->btnLogin->Text = L"Iniciar Sesion";
+			this->btnLogin->UseVisualStyleBackColor = true;
+			this->btnLogin->Click += gcnew System::EventHandler(this, &Login::btnLogin_Click);
 			// 
 			// Login
 			// 
-			this->ClientSize = System::Drawing::Size(974, 387);
-			this->Controls->Add(this->pictureBox1);
-			this->Controls->Add(this->label1);
-			this->Controls->Add(this->lblCorreo);
-			this->Controls->Add(this->txtCorreo);
-			this->Controls->Add(this->lblPassword);
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->ClientSize = System::Drawing::Size(370, 320);
+			this->Controls->Add(this->btnLogin);
 			this->Controls->Add(this->txtPassword);
-			this->Controls->Add(this->btnIngresar);
-			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
+			this->Controls->Add(this->lblPassword);
+			this->Controls->Add(this->txtCorreo);
+			this->Controls->Add(this->lblCorreo);
+			this->Controls->Add(this->lblTitulo);
 			this->Name = L"Login";
-			this->Text = L"Control UMG-Login";
-			this->Load += gcnew System::EventHandler(this, &Login::Login_Load);
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
+			this->Text = L"Login";
 			this->ResumeLayout(false);
 			this->PerformLayout();
 		}
 #pragma endregion
 
-	private:
-		System::Void btnIngresar_Click(System::Object^ sender, System::EventArgs^ e)
-		{
-			std::string correo = msclr::interop::marshal_as<std::string>(txtCorreo->Text);
-			std::string password = msclr::interop::marshal_as<std::string>(txtPassword->Text);
+	private: System::Void btnLogin_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (String::IsNullOrWhiteSpace(txtCorreo->Text) ||
+			String::IsNullOrWhiteSpace(txtPassword->Text)) {
+			MessageBox::Show("Completa correo y password.");
+			return;
+		}
 
-			Usuario usuarioAutenticado;
-			bool acceso = authController->iniciarSesion(correo, password, usuarioAutenticado);
+		if (authController == nullptr || db == nullptr) {
+			MessageBox::Show("No hay controlador de autenticacion o conexion disponible.");
+			return;
+		}
 
-			if (acceso) {
-				if (usuarioAutenticado.rol == "ADMIN") {
-					ProyectoFinalUMG::MenuAdminView^ menu = gcnew ProyectoFinalUMG::MenuAdminView(usuarioAutenticado, db);		
-					menu->Show();
-					this->Hide();
-				}
-				else if (usuarioAutenticado.rol == "ESTUDIANTE") {
-					ProyectoFinalUMG::MenuEstudianteView^ menu = gcnew ProyectoFinalUMG::MenuEstudianteView(usuarioAutenticado, db);	
-					menu->Show();
-					this->Hide();
-				}
-				else if (usuarioAutenticado.rol == "CATEDRATICO") {
-					ProyectoFinalUMG::MenuCatedraticoView^ menu = gcnew ProyectoFinalUMG::MenuCatedraticoView(usuarioAutenticado, db);
-					menu->Show();
-					this->Hide();
-				}
-				else {
-					MessageBox::Show(
-						"El usuario tiene un rol no reconocido.",
-						"Error",
-						MessageBoxButtons::OK,
-						MessageBoxIcon::Error
-					);
-				}
+		std::string correo = msclr::interop::marshal_as<std::string>(txtCorreo->Text);
+		std::string password = msclr::interop::marshal_as<std::string>(txtPassword->Text);
+
+		Usuario usuarioAutenticado;
+
+		if (authController->iniciarSesion(correo, password, usuarioAutenticado)) {
+			this->Hide();
+
+			if (usuarioAutenticado.rol == "ADMIN") {
+				ProyectoFinalUMG::MenuAdminView^ menu = gcnew ProyectoFinalUMG::MenuAdminView(usuarioAutenticado, db);
+				menu->ShowDialog();
+			}
+			else if (usuarioAutenticado.rol == "ESTUDIANTE") {
+				ProyectoFinalUMG::MenuEstudianteView^ menu = gcnew ProyectoFinalUMG::MenuEstudianteView(usuarioAutenticado, db);
+				menu->ShowDialog();
+			}
+			else if (usuarioAutenticado.rol == "CATEDRATICO") {
+				ProyectoFinalUMG::MenuCatedraticoView^ menu = gcnew ProyectoFinalUMG::MenuCatedraticoView(usuarioAutenticado, db);
+				menu->ShowDialog();
 			}
 			else {
-				MessageBox::Show(
-					"Credenciales incorrectas.",
-					"Error",
-					MessageBoxButtons::OK,
-					MessageBoxIcon::Error
-				);
+				MessageBox::Show("Rol no reconocido.");
 			}
-		}
 
-	private:
-		System::Void label1_Click(System::Object^ sender, System::EventArgs^ e) {
+			this->Show();
 		}
-
-	private:
-		System::Void lblCorreo_Click(System::Object^ sender, System::EventArgs^ e) {
+		else {
+			MessageBox::Show("Correo o password incorrectos.");
 		}
-
-	private:
-		System::Void Login_Load(System::Object^ sender, System::EventArgs^ e) {
-		}
-
-	private:
-		System::Void pictureBox1_Click(System::Object^ sender, System::EventArgs^ e) {
-		}
+	}
 	};
 }

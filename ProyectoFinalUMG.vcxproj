@@ -22,12 +22,30 @@
     <ClInclude Include="AsignacionDocenteDAO.h" />
     <ClInclude Include="AsignacionEstudianteDAO.h" />
     <ClInclude Include="AuthController.h" />
+    <ClInclude Include="Carrera.h" />
+    <ClInclude Include="CarreraDAO.h" />
     <ClInclude Include="Catedratico.h" />
     <ClInclude Include="CatedraticoDAO.h" />
+    <ClInclude Include="Curso.h" />
     <ClInclude Include="CursoAsignado.h" />
+    <ClInclude Include="CursoDAO.h" />
     <ClInclude Include="dbConexion.h" />
     <ClInclude Include="Estudiante.h" />
     <ClInclude Include="EstudianteDAO.h" />
+    <ClInclude Include="Facultad.h" />
+    <ClInclude Include="FacultadDAO.h" />
+    <ClInclude Include="GestionCarreraView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="GestionCursoView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="GestionFacultadView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="GestionSeccionView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="LoginConsole.h" />
     <ClInclude Include="MenuAdminView.h">
       <FileType>CppForm</FileType>
@@ -44,7 +62,9 @@
     <ClInclude Include="MyUserControl.h">
       <FileType>CppControl</FileType>
     </ClInclude>
+    <ClInclude Include="Seccion.h" />
     <ClInclude Include="SeccionAsignadaDocente.h" />
+    <ClInclude Include="SeccionDAO.h" />
     <ClInclude Include="Usuario.h" />
     <ClInclude Include="Login.h">
       <FileType>CppForm</FileType>
@@ -58,9 +78,16 @@
     <ClCompile Include="AsignacionDocenteDAO.cpp" />
     <ClCompile Include="AsignacionEstudianteDAO.cpp" />
     <ClCompile Include="AuthController.cpp" />
+    <ClCompile Include="CarreraDAO.cpp" />
     <ClCompile Include="CatedraticoDAO.cpp" />
+    <ClCompile Include="CursoDAO.cpp" />
     <ClCompile Include="dbConexion.cpp" />
     <ClCompile Include="EstudianteDAO.cpp" />
+    <ClCompile Include="FacultadDAO.cpp" />
+    <ClCompile Include="GestionCarreraView.cpp" />
+    <ClCompile Include="GestionCursoView.cpp" />
+    <ClCompile Include="GestionFacultadView.cpp" />
+    <ClCompile Include="GestionSeccionView.cpp" />
     <ClCompile Include="Login.cpp" />
     <ClCompile Include="LoginConsole.cpp" />
     <ClCompile Include="main.cpp" />
@@ -69,6 +96,7 @@
     <ClCompile Include="MenuEstudianteView.cpp" />
     <ClCompile Include="MyForm.cpp" />
     <ClCompile Include="MyUserControl.cpp" />
+    <ClCompile Include="SeccionDAO.cpp" />
     <ClCompile Include="UsuarioDAO.cpp" />
   </ItemGroup>
   <ItemGroup>

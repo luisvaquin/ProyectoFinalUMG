@@ -144,6 +144,42 @@
     <ClInclude Include="MenuCatedraticoView.h">
       <Filter>View\Admin</Filter>
     </ClInclude>
+    <ClInclude Include="Facultad.h">
+      <Filter>Model\Facultad</Filter>
+    </ClInclude>
+    <ClInclude Include="FacultadDAO.h">
+      <Filter>Model\Facultad</Filter>
+    </ClInclude>
+    <ClInclude Include="Carrera.h">
+      <Filter>Model\Carrera</Filter>
+    </ClInclude>
+    <ClInclude Include="CarreraDAO.h">
+      <Filter>Model\Carrera</Filter>
+    </ClInclude>
+    <ClInclude Include="Curso.h">
+      <Filter>Model\Curso</Filter>
+    </ClInclude>
+    <ClInclude Include="CursoDAO.h">
+      <Filter>Model\Curso</Filter>
+    </ClInclude>
+    <ClInclude Include="Seccion.h">
+      <Filter>Model\Seccion</Filter>
+    </ClInclude>
+    <ClInclude Include="SeccionDAO.h">
+      <Filter>Model\Seccion</Filter>
+    </ClInclude>
+    <ClInclude Include="GestionFacultadView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="GestionCarreraView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="GestionCursoView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="GestionSeccionView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -189,6 +225,30 @@
       <Filter>View\Admin</Filter>
     </ClCompile>
     <ClCompile Include="MenuCatedraticoView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="FacultadDAO.cpp">
+      <Filter>Model\Facultad</Filter>
+    </ClCompile>
+    <ClCompile Include="CarreraDAO.cpp">
+      <Filter>Model\Carrera</Filter>
+    </ClCompile>
+    <ClCompile Include="CursoDAO.cpp">
+      <Filter>Model\Curso</Filter>
+    </ClCompile>
+    <ClCompile Include="SeccionDAO.cpp">
+      <Filter>Model\Seccion</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionFacultadView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionCarreraView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionCursoView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionSeccionView.cpp">
       <Filter>View\Admin</Filter>
     </ClCompile>
   </ItemGroup>
