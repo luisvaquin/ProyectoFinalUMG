@@ -19,6 +19,8 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Actividad.h" />
+    <ClInclude Include="ActividadDAO.h" />
     <ClInclude Include="AsignacionDocenteDAO.h" />
     <ClInclude Include="AsignacionEstudianteDAO.h" />
     <ClInclude Include="AuthController.h" />
@@ -34,6 +36,15 @@
     <ClInclude Include="EstudianteDAO.h" />
     <ClInclude Include="Facultad.h" />
     <ClInclude Include="FacultadDAO.h" />
+    <ClInclude Include="GestionActividadView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="GestionAsignacionDocenteView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="GestionAsignacionEstudianteView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="GestionCarreraView.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -41,6 +52,9 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="GestionFacultadView.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="GestionNotaActividadView.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="GestionSeccionView.h">
@@ -62,6 +76,8 @@
     <ClInclude Include="MyUserControl.h">
       <FileType>CppControl</FileType>
     </ClInclude>
+    <ClInclude Include="NotaActividad.h" />
+    <ClInclude Include="NotaActividadDAO.h" />
     <ClInclude Include="Seccion.h" />
     <ClInclude Include="SeccionAsignadaDocente.h" />
     <ClInclude Include="SeccionDAO.h" />
@@ -75,6 +91,7 @@
     <ClInclude Include="UsuarioDAO.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ActividadDAO.cpp" />
     <ClCompile Include="AsignacionDocenteDAO.cpp" />
     <ClCompile Include="AsignacionEstudianteDAO.cpp" />
     <ClCompile Include="AuthController.cpp" />
@@ -84,9 +101,13 @@
     <ClCompile Include="dbConexion.cpp" />
     <ClCompile Include="EstudianteDAO.cpp" />
     <ClCompile Include="FacultadDAO.cpp" />
+    <ClCompile Include="GestionActividadView.cpp" />
+    <ClCompile Include="GestionAsignacionDocenteView.cpp" />
+    <ClCompile Include="GestionAsignacionEstudianteView.cpp" />
     <ClCompile Include="GestionCarreraView.cpp" />
     <ClCompile Include="GestionCursoView.cpp" />
     <ClCompile Include="GestionFacultadView.cpp" />
+    <ClCompile Include="GestionNotaActividadView.cpp" />
     <ClCompile Include="GestionSeccionView.cpp" />
     <ClCompile Include="Login.cpp" />
     <ClCompile Include="LoginConsole.cpp" />
@@ -96,6 +117,7 @@
     <ClCompile Include="MenuEstudianteView.cpp" />
     <ClCompile Include="MyForm.cpp" />
     <ClCompile Include="MyUserControl.cpp" />
+    <ClCompile Include="NotaActividadDAO.cpp" />
     <ClCompile Include="SeccionDAO.cpp" />
     <ClCompile Include="UsuarioDAO.cpp" />
   </ItemGroup>
@@ -110,6 +132,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="GestionCarreraView.resx">
+      <DependentUpon>GestionCarreraView.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GestionFacultadView.resx">
+      <DependentUpon>GestionFacultadView.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.h</DependentUpon>
     </EmbeddedResource>

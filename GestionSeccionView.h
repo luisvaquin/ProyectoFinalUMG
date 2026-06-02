@@ -1,7 +1,8 @@
-#pragma once
+﻿#pragma once
 #include "../ProyectoFinalUMG/Seccion.h"
 #include "../ProyectoFinalUMG/SeccionDAO.h"
 #include "../ProyectoFinalUMG/dbConexion.h"
+#include <mysql.h>
 #include <msclr/marshal_cppstd.h>
 #include <vector>
 
@@ -11,6 +12,18 @@ namespace ProyectoFinalUMG {
 	using namespace System::ComponentModel;
 	using namespace System::Windows::Forms;
 	using namespace System::Drawing;
+
+	public ref class OpcionCursoSeccion
+	{
+	public:
+		int Id;
+		String^ Texto;
+
+		virtual String^ ToString() override
+		{
+			return Texto;
+		}
+	};
 
 	public ref class GestionSeccionView : public System::Windows::Forms::Form
 	{
@@ -26,6 +39,9 @@ namespace ProyectoFinalUMG {
 			lblTitulo->Text = L"Gestion de Secciones";
 			lblUsuario->Text = L"Usuario: " + correoUsuario;
 
+			cargarCursos();
+			cargarOpcionesSemestre();
+			cargarOpcionesCiclo();
 			cargarSecciones();
 		}
 
@@ -46,24 +62,90 @@ namespace ProyectoFinalUMG {
 
 		System::Windows::Forms::Label^ lblTitulo;
 		System::Windows::Forms::Label^ lblUsuario;
-		System::Windows::Forms::Label^ lblIdCurso;
+		System::Windows::Forms::Label^ lblCurso;
 		System::Windows::Forms::Label^ lblCodigo;
 		System::Windows::Forms::Label^ lblCiclo;
 		System::Windows::Forms::Label^ lblSemestre;
 		System::Windows::Forms::Label^ lblCupoMaximo;
-		System::Windows::Forms::TextBox^ txtIdCurso;
+		System::Windows::Forms::ComboBox^ cmbCurso;
 		System::Windows::Forms::TextBox^ txtCodigo;
-		System::Windows::Forms::TextBox^ txtCiclo;
-		System::Windows::Forms::TextBox^ txtSemestre;
+		System::Windows::Forms::ComboBox^ cmbCiclo;
+		System::Windows::Forms::ComboBox^ cmbSemestre;
 		System::Windows::Forms::TextBox^ txtCupoMaximo;
 		System::Windows::Forms::Button^ btnGuardarSeccion;
 		System::Windows::Forms::DataGridView^ dgvSecciones;
 		System::Windows::Forms::DataGridViewTextBoxColumn^ colIdSeccion;
-		System::Windows::Forms::DataGridViewTextBoxColumn^ colIdCurso;
+		System::Windows::Forms::DataGridViewTextBoxColumn^ colCurso;
 		System::Windows::Forms::DataGridViewTextBoxColumn^ colCodigo;
 		System::Windows::Forms::DataGridViewTextBoxColumn^ colCiclo;
 		System::Windows::Forms::DataGridViewTextBoxColumn^ colSemestre;
 		System::Windows::Forms::DataGridViewTextBoxColumn^ colCupoMaximo;
+
+		void cargarCursos()
+		{
+			cmbCurso->Items->Clear();
+
+			if (db == nullptr) {
+				return;
+			}
+
+			MYSQL* conexion = db->obtenerConexion();
+			if (conexion == nullptr) {
+				return;
+			}
+
+			std::string consulta =
+				"SELECT cu.idCurso, f.nombre, ca.nombre, cu.nombre "
+				"FROM Curso cu "
+				"INNER JOIN Carrera ca ON cu.idCarrera = ca.idCarrera "
+				"INNER JOIN Facultad f ON ca.idFacultad = f.idFacultad "
+				"ORDER BY f.nombre, ca.nombre, cu.nombre";
+
+			if (mysql_query(conexion, consulta.c_str()) != 0) {
+				return;
+			}
+
+			MYSQL_RES* resultado = mysql_store_result(conexion);
+			if (resultado == nullptr) {
+				return;
+			}
+
+			MYSQL_ROW fila;
+			while ((fila = mysql_fetch_row(resultado)) != nullptr) {
+				OpcionCursoSeccion^ opcion = gcnew OpcionCursoSeccion();
+				opcion->Id = fila[0] ? atoi(fila[0]) : 0;
+				opcion->Texto =
+					"Fac: " + gcnew String(fila[1] ? fila[1] : "") +
+					" | Carr: " + gcnew String(fila[2] ? fila[2] : "") +
+					" | Curso: " + gcnew String(fila[3] ? fila[3] : "") +
+					" | ID " + opcion->Id.ToString();
+				cmbCurso->Items->Add(opcion);
+			}
+
+			mysql_free_result(resultado);
+			cmbCurso->SelectedIndex = -1;
+		}
+
+		void cargarOpcionesSemestre()
+		{
+			cmbSemestre->Items->Clear();
+			cmbSemestre->Items->Add(L"1");
+			cmbSemestre->Items->Add(L"2");
+			cmbSemestre->Items->Add(L"Verano");
+			cmbSemestre->SelectedIndex = -1;
+		}
+
+		void cargarOpcionesCiclo()
+		{
+			cmbCiclo->Items->Clear();
+
+			int anioActual = DateTime::Now.Year;
+			for (int i = -1; i <= 3; i++) {
+				cmbCiclo->Items->Add((anioActual + i).ToString());
+			}
+
+			cmbCiclo->SelectedIndex = -1;
+		}
 
 		void cargarSecciones()
 		{
@@ -72,29 +154,52 @@ namespace ProyectoFinalUMG {
 				return;
 			}
 
-			SeccionDAO seccionDAO(*db);
-			std::vector<Seccion> secciones = seccionDAO.obtenerTodas();
+			MYSQL* conexion = db->obtenerConexion();
+			if (conexion == nullptr) {
+				MessageBox::Show("No hay conexion disponible.");
+				return;
+			}
+
+			std::string consulta =
+				"SELECT s.idSeccion, cu.nombre, s.codigo, s.ciclo, s.semestre, s.cupoMaximo "
+				"FROM Seccion s "
+				"INNER JOIN Curso cu ON s.idCurso = cu.idCurso "
+				"ORDER BY cu.nombre, s.codigo";
+
+			if (mysql_query(conexion, consulta.c_str()) != 0) {
+				MessageBox::Show("No se pudieron cargar las secciones.");
+				return;
+			}
+
+			MYSQL_RES* resultado = mysql_store_result(conexion);
+			if (resultado == nullptr) {
+				MessageBox::Show("No se pudieron cargar las secciones.");
+				return;
+			}
 
 			dgvSecciones->Rows->Clear();
 
-			for (size_t i = 0; i < secciones.size(); i++) {
+			MYSQL_ROW fila;
+			while ((fila = mysql_fetch_row(resultado)) != nullptr) {
 				dgvSecciones->Rows->Add(
-					secciones[i].idSeccion.ToString(),
-					secciones[i].idCurso.ToString(),
-					gcnew String(secciones[i].codigo.c_str()),
-					gcnew String(secciones[i].ciclo.c_str()),
-					gcnew String(secciones[i].semestre.c_str()),
-					secciones[i].cupoMaximo.ToString()
+					fila[0] ? gcnew String(fila[0]) : "",
+					fila[1] ? gcnew String(fila[1]) : "",
+					fila[2] ? gcnew String(fila[2]) : "",
+					fila[3] ? gcnew String(fila[3]) : "",
+					fila[4] ? gcnew String(fila[4]) : "",
+					fila[5] ? gcnew String(fila[5]) : ""
 				);
 			}
+
+			mysql_free_result(resultado);
 		}
 
 		void limpiarFormulario()
 		{
-			txtIdCurso->Text = "";
+			cmbCurso->SelectedIndex = -1;
 			txtCodigo->Text = "";
-			txtCiclo->Text = "";
-			txtSemestre->Text = "";
+			cmbCiclo->SelectedIndex = -1;
+			cmbSemestre->SelectedIndex = -1;
 			txtCupoMaximo->Text = "";
 		}
 
@@ -103,20 +208,20 @@ namespace ProyectoFinalUMG {
 		{
 			this->lblTitulo = (gcnew System::Windows::Forms::Label());
 			this->lblUsuario = (gcnew System::Windows::Forms::Label());
-			this->lblIdCurso = (gcnew System::Windows::Forms::Label());
+			this->lblCurso = (gcnew System::Windows::Forms::Label());
 			this->lblCodigo = (gcnew System::Windows::Forms::Label());
 			this->lblCiclo = (gcnew System::Windows::Forms::Label());
 			this->lblSemestre = (gcnew System::Windows::Forms::Label());
 			this->lblCupoMaximo = (gcnew System::Windows::Forms::Label());
-			this->txtIdCurso = (gcnew System::Windows::Forms::TextBox());
+			this->cmbCurso = (gcnew System::Windows::Forms::ComboBox());
 			this->txtCodigo = (gcnew System::Windows::Forms::TextBox());
-			this->txtCiclo = (gcnew System::Windows::Forms::TextBox());
-			this->txtSemestre = (gcnew System::Windows::Forms::TextBox());
+			this->cmbCiclo = (gcnew System::Windows::Forms::ComboBox());
+			this->cmbSemestre = (gcnew System::Windows::Forms::ComboBox());
 			this->txtCupoMaximo = (gcnew System::Windows::Forms::TextBox());
 			this->btnGuardarSeccion = (gcnew System::Windows::Forms::Button());
 			this->dgvSecciones = (gcnew System::Windows::Forms::DataGridView());
 			this->colIdSeccion = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->colIdCurso = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->colCurso = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colCodigo = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colCiclo = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colSemestre = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
@@ -143,19 +248,19 @@ namespace ProyectoFinalUMG {
 			this->lblUsuario->TabIndex = 1;
 			this->lblUsuario->Text = L"Usuario:";
 			// 
-			// lblIdCurso
+			// lblCurso
 			// 
-			this->lblIdCurso->AutoSize = true;
-			this->lblIdCurso->Location = System::Drawing::Point(35, 115);
-			this->lblIdCurso->Name = L"lblIdCurso";
-			this->lblIdCurso->Size = System::Drawing::Size(49, 13);
-			this->lblIdCurso->TabIndex = 2;
-			this->lblIdCurso->Text = L"Id Curso:";
+			this->lblCurso->AutoSize = true;
+			this->lblCurso->Location = System::Drawing::Point(35, 115);
+			this->lblCurso->Name = L"lblCurso";
+			this->lblCurso->Size = System::Drawing::Size(37, 13);
+			this->lblCurso->TabIndex = 2;
+			this->lblCurso->Text = L"Curso:";
 			// 
 			// lblCodigo
 			// 
 			this->lblCodigo->AutoSize = true;
-			this->lblCodigo->Location = System::Drawing::Point(125, 115);
+			this->lblCodigo->Location = System::Drawing::Point(35, 170);
 			this->lblCodigo->Name = L"lblCodigo";
 			this->lblCodigo->Size = System::Drawing::Size(43, 13);
 			this->lblCodigo->TabIndex = 3;
@@ -164,7 +269,7 @@ namespace ProyectoFinalUMG {
 			// lblCiclo
 			// 
 			this->lblCiclo->AutoSize = true;
-			this->lblCiclo->Location = System::Drawing::Point(235, 115);
+			this->lblCiclo->Location = System::Drawing::Point(200, 170);
 			this->lblCiclo->Name = L"lblCiclo";
 			this->lblCiclo->Size = System::Drawing::Size(31, 13);
 			this->lblCiclo->TabIndex = 4;
@@ -173,7 +278,7 @@ namespace ProyectoFinalUMG {
 			// lblSemestre
 			// 
 			this->lblSemestre->AutoSize = true;
-			this->lblSemestre->Location = System::Drawing::Point(375, 115);
+			this->lblSemestre->Location = System::Drawing::Point(365, 170);
 			this->lblSemestre->Name = L"lblSemestre";
 			this->lblSemestre->Size = System::Drawing::Size(54, 13);
 			this->lblSemestre->TabIndex = 5;
@@ -182,50 +287,56 @@ namespace ProyectoFinalUMG {
 			// lblCupoMaximo
 			// 
 			this->lblCupoMaximo->AutoSize = true;
-			this->lblCupoMaximo->Location = System::Drawing::Point(500, 115);
+			this->lblCupoMaximo->Location = System::Drawing::Point(530, 170);
 			this->lblCupoMaximo->Name = L"lblCupoMaximo";
 			this->lblCupoMaximo->Size = System::Drawing::Size(75, 13);
 			this->lblCupoMaximo->TabIndex = 6;
 			this->lblCupoMaximo->Text = L"Cupo Maximo:";
 			// 
-			// txtIdCurso
+			// cmbCurso
 			// 
-			this->txtIdCurso->Location = System::Drawing::Point(35, 135);
-			this->txtIdCurso->Name = L"txtIdCurso";
-			this->txtIdCurso->Size = System::Drawing::Size(75, 20);
-			this->txtIdCurso->TabIndex = 7;
+			this->cmbCurso->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cmbCurso->FormattingEnabled = true;
+			this->cmbCurso->Location = System::Drawing::Point(35, 135);
+			this->cmbCurso->Name = L"cmbCurso";
+			this->cmbCurso->Size = System::Drawing::Size(710, 21);
+			this->cmbCurso->TabIndex = 7;
 			// 
 			// txtCodigo
 			// 
-			this->txtCodigo->Location = System::Drawing::Point(125, 135);
+			this->txtCodigo->Location = System::Drawing::Point(35, 190);
 			this->txtCodigo->Name = L"txtCodigo";
-			this->txtCodigo->Size = System::Drawing::Size(90, 20);
+			this->txtCodigo->Size = System::Drawing::Size(130, 20);
 			this->txtCodigo->TabIndex = 8;
 			// 
-			// txtCiclo
+			// cmbCiclo
 			// 
-			this->txtCiclo->Location = System::Drawing::Point(235, 135);
-			this->txtCiclo->Name = L"txtCiclo";
-			this->txtCiclo->Size = System::Drawing::Size(120, 20);
-			this->txtCiclo->TabIndex = 9;
+			this->cmbCiclo->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cmbCiclo->FormattingEnabled = true;
+			this->cmbCiclo->Location = System::Drawing::Point(200, 190);
+			this->cmbCiclo->Name = L"cmbCiclo";
+			this->cmbCiclo->Size = System::Drawing::Size(130, 21);
+			this->cmbCiclo->TabIndex = 9;
 			// 
-			// txtSemestre
+			// cmbSemestre
 			// 
-			this->txtSemestre->Location = System::Drawing::Point(375, 135);
-			this->txtSemestre->Name = L"txtSemestre";
-			this->txtSemestre->Size = System::Drawing::Size(110, 20);
-			this->txtSemestre->TabIndex = 10;
+			this->cmbSemestre->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cmbSemestre->FormattingEnabled = true;
+			this->cmbSemestre->Location = System::Drawing::Point(365, 190);
+			this->cmbSemestre->Name = L"cmbSemestre";
+			this->cmbSemestre->Size = System::Drawing::Size(130, 21);
+			this->cmbSemestre->TabIndex = 10;
 			// 
 			// txtCupoMaximo
 			// 
-			this->txtCupoMaximo->Location = System::Drawing::Point(500, 135);
+			this->txtCupoMaximo->Location = System::Drawing::Point(530, 190);
 			this->txtCupoMaximo->Name = L"txtCupoMaximo";
 			this->txtCupoMaximo->Size = System::Drawing::Size(95, 20);
 			this->txtCupoMaximo->TabIndex = 11;
 			// 
 			// btnGuardarSeccion
 			// 
-			this->btnGuardarSeccion->Location = System::Drawing::Point(610, 130);
+			this->btnGuardarSeccion->Location = System::Drawing::Point(645, 185);
 			this->btnGuardarSeccion->Name = L"btnGuardarSeccion";
 			this->btnGuardarSeccion->Size = System::Drawing::Size(130, 30);
 			this->btnGuardarSeccion->TabIndex = 12;
@@ -238,26 +349,28 @@ namespace ProyectoFinalUMG {
 			this->dgvSecciones->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->dgvSecciones->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^ >(6) {
 				this->colIdSeccion,
-					this->colIdCurso,
-					this->colCodigo,
-					this->colCiclo,
-					this->colSemestre,
-					this->colCupoMaximo
+				this->colCurso,
+				this->colCodigo,
+				this->colCiclo,
+				this->colSemestre,
+				this->colCupoMaximo
 			});
-			this->dgvSecciones->Location = System::Drawing::Point(35, 190);
+			this->dgvSecciones->Location = System::Drawing::Point(35, 245);
 			this->dgvSecciones->Name = L"dgvSecciones";
-			this->dgvSecciones->Size = System::Drawing::Size(705, 240);
+			this->dgvSecciones->Size = System::Drawing::Size(740, 240);
 			this->dgvSecciones->TabIndex = 13;
 			// 
 			// colIdSeccion
 			// 
 			this->colIdSeccion->HeaderText = L"ID";
 			this->colIdSeccion->Name = L"colIdSeccion";
+			this->colIdSeccion->Width = 60;
 			// 
-			// colIdCurso
+			// colCurso
 			// 
-			this->colIdCurso->HeaderText = L"Id Curso";
-			this->colIdCurso->Name = L"colIdCurso";
+			this->colCurso->HeaderText = L"Curso";
+			this->colCurso->Name = L"colCurso";
+			this->colCurso->Width = 220;
 			// 
 			// colCodigo
 			// 
@@ -268,7 +381,6 @@ namespace ProyectoFinalUMG {
 			// 
 			this->colCiclo->HeaderText = L"Ciclo";
 			this->colCiclo->Name = L"colCiclo";
-			this->colCiclo->Width = 120;
 			// 
 			// colSemestre
 			// 
@@ -284,19 +396,19 @@ namespace ProyectoFinalUMG {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(790, 470);
+			this->ClientSize = System::Drawing::Size(820, 520);
 			this->Controls->Add(this->dgvSecciones);
 			this->Controls->Add(this->btnGuardarSeccion);
 			this->Controls->Add(this->txtCupoMaximo);
-			this->Controls->Add(this->txtSemestre);
-			this->Controls->Add(this->txtCiclo);
+			this->Controls->Add(this->cmbSemestre);
+			this->Controls->Add(this->cmbCiclo);
 			this->Controls->Add(this->txtCodigo);
-			this->Controls->Add(this->txtIdCurso);
+			this->Controls->Add(this->cmbCurso);
 			this->Controls->Add(this->lblCupoMaximo);
 			this->Controls->Add(this->lblSemestre);
 			this->Controls->Add(this->lblCiclo);
 			this->Controls->Add(this->lblCodigo);
-			this->Controls->Add(this->lblIdCurso);
+			this->Controls->Add(this->lblCurso);
 			this->Controls->Add(this->lblUsuario);
 			this->Controls->Add(this->lblTitulo);
 			this->Name = L"GestionSeccionView";
@@ -308,10 +420,10 @@ namespace ProyectoFinalUMG {
 #pragma endregion
 
 	private: System::Void btnGuardarSeccion_Click(System::Object^ sender, System::EventArgs^ e) {
-		if (String::IsNullOrWhiteSpace(txtIdCurso->Text) ||
+		if (cmbCurso->SelectedIndex == -1 ||
 			String::IsNullOrWhiteSpace(txtCodigo->Text) ||
-			String::IsNullOrWhiteSpace(txtCiclo->Text) ||
-			String::IsNullOrWhiteSpace(txtSemestre->Text) ||
+			cmbCiclo->SelectedIndex == -1 ||
+			cmbSemestre->SelectedIndex == -1 ||
 			String::IsNullOrWhiteSpace(txtCupoMaximo->Text)) {
 			MessageBox::Show("Completa los campos de seccion.");
 			return;
@@ -323,11 +435,17 @@ namespace ProyectoFinalUMG {
 		}
 
 		try {
+			OpcionCursoSeccion^ opcionCurso = dynamic_cast<OpcionCursoSeccion^>(cmbCurso->SelectedItem);
+			if (opcionCurso == nullptr) {
+				MessageBox::Show("Selecciona un curso valido.");
+				return;
+			}
+
 			Seccion nuevaSeccion;
-			nuevaSeccion.idCurso = Int32::Parse(txtIdCurso->Text);
+			nuevaSeccion.idCurso = opcionCurso->Id;
 			nuevaSeccion.codigo = msclr::interop::marshal_as<std::string>(txtCodigo->Text);
-			nuevaSeccion.ciclo = msclr::interop::marshal_as<std::string>(txtCiclo->Text);
-			nuevaSeccion.semestre = msclr::interop::marshal_as<std::string>(txtSemestre->Text);
+			nuevaSeccion.ciclo = msclr::interop::marshal_as<std::string>(cmbCiclo->SelectedItem->ToString());
+			nuevaSeccion.semestre = msclr::interop::marshal_as<std::string>(cmbSemestre->SelectedItem->ToString());
 			nuevaSeccion.cupoMaximo = Int32::Parse(txtCupoMaximo->Text);
 
 			SeccionDAO seccionDAO(*db);
@@ -342,7 +460,7 @@ namespace ProyectoFinalUMG {
 			}
 		}
 		catch (FormatException^) {
-			MessageBox::Show("Id Curso y Cupo Maximo deben ser numeros validos.");
+			MessageBox::Show("El cupo maximo debe ser un numero valido.");
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("Error al procesar seccion: " + ex->Message);

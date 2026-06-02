@@ -5,6 +5,7 @@ using namespace std;
 
 struct CursoAsignado {
     string nombreCurso;
+    string nombreCatedratico;
     string codigoSeccion;
     string ciclo;
     string semestre;

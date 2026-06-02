@@ -51,7 +51,8 @@ namespace ProyectoFinalUMG {
 		System::Windows::Forms::Button^ btnGuardarFacultad;
 		System::Windows::Forms::DataGridView^ dgvFacultades;
 		System::Windows::Forms::DataGridViewTextBoxColumn^ colIdFacultad;
-		System::Windows::Forms::DataGridViewTextBoxColumn^ colNombreFacultad;
+	private: System::Windows::Forms::PictureBox^ pictureBox1;
+		   System::Windows::Forms::DataGridViewTextBoxColumn^ colNombreFacultad;
 
 		void cargarFacultades()
 		{
@@ -81,6 +82,7 @@ namespace ProyectoFinalUMG {
 #pragma region Windows Form Designer generated code
 		void InitializeComponent(void)
 		{
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(GestionFacultadView::typeid));
 			this->lblTitulo = (gcnew System::Windows::Forms::Label());
 			this->lblUsuario = (gcnew System::Windows::Forms::Label());
 			this->lblNombreFacultad = (gcnew System::Windows::Forms::Label());
@@ -89,7 +91,9 @@ namespace ProyectoFinalUMG {
 			this->dgvFacultades = (gcnew System::Windows::Forms::DataGridView());
 			this->colIdFacultad = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colNombreFacultad = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvFacultades))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// lblTitulo
@@ -98,7 +102,7 @@ namespace ProyectoFinalUMG {
 			this->lblTitulo->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16, System::Drawing::FontStyle::Bold));
 			this->lblTitulo->Location = System::Drawing::Point(30, 25);
 			this->lblTitulo->Name = L"lblTitulo";
-			this->lblTitulo->Size = System::Drawing::Size(232, 26);
+			this->lblTitulo->Size = System::Drawing::Size(250, 26);
 			this->lblTitulo->TabIndex = 0;
 			this->lblTitulo->Text = L"Gestion de Facultades";
 			// 
@@ -140,9 +144,9 @@ namespace ProyectoFinalUMG {
 			// dgvFacultades
 			// 
 			this->dgvFacultades->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvFacultades->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^ >(2) {
+			this->dgvFacultades->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(2) {
 				this->colIdFacultad,
-				this->colNombreFacultad
+					this->colNombreFacultad
 			});
 			this->dgvFacultades->Location = System::Drawing::Point(35, 190);
 			this->dgvFacultades->Name = L"dgvFacultades";
@@ -160,22 +164,38 @@ namespace ProyectoFinalUMG {
 			this->colNombreFacultad->Name = L"colNombreFacultad";
 			this->colNombreFacultad->Width = 300;
 			// 
+			// pictureBox1
+			// 
+			this->pictureBox1->BackColor = System::Drawing::Color::Transparent;
+			this->pictureBox1->BorderStyle = System::Windows::Forms::BorderStyle::Fixed3D;
+			this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
+			this->pictureBox1->Location = System::Drawing::Point(436, 25);
+			this->pictureBox1->Name = L"pictureBox1";
+			this->pictureBox1->Size = System::Drawing::Size(99, 75);
+			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
+			this->pictureBox1->TabIndex = 36;
+			this->pictureBox1->TabStop = false;
+			// 
 			// GestionFacultadView
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(600, 450);
+			this->Controls->Add(this->pictureBox1);
 			this->Controls->Add(this->dgvFacultades);
 			this->Controls->Add(this->btnGuardarFacultad);
 			this->Controls->Add(this->txtNombreFacultad);
 			this->Controls->Add(this->lblNombreFacultad);
 			this->Controls->Add(this->lblUsuario);
 			this->Controls->Add(this->lblTitulo);
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Name = L"GestionFacultadView";
 			this->Text = L"Gestion Facultad";
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvFacultades))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+
 		}
 #pragma endregion
 

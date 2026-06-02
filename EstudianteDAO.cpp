@@ -78,3 +78,44 @@ bool EstudianteDAO::insertar(Estudiante estudiante) {
 
     return true;
 }
+
+vector<Estudiante> EstudianteDAO::obtenerTodos() {
+    vector<Estudiante> estudiantes;
+    MYSQL* conexion = db.obtenerConexion();
+
+    if (conexion == nullptr) {
+        cout << "La conexion es nula." << endl;
+        return estudiantes;
+    }
+
+    string consulta =
+        "SELECT carnet, idUsuario, nombre, apellido, correo, telefono "
+        "FROM Estudiante "
+        "ORDER BY nombre, apellido";
+
+    if (mysql_query(conexion, consulta.c_str()) != 0) {
+        cout << "Error MySQL al obtener estudiantes: " << mysql_error(conexion) << endl;
+        return estudiantes;
+    }
+
+    MYSQL_RES* resultado = mysql_store_result(conexion);
+    if (resultado == nullptr) {
+        cout << "No se pudo obtener resultado de estudiantes." << endl;
+        return estudiantes;
+    }
+
+    MYSQL_ROW fila;
+    while ((fila = mysql_fetch_row(resultado)) != nullptr) {
+        Estudiante estudiante;
+        estudiante.carnet = fila[0] ? fila[0] : "";
+        estudiante.idUsuario = fila[1] ? atoi(fila[1]) : 0;
+        estudiante.nombre = fila[2] ? fila[2] : "";
+        estudiante.apellido = fila[3] ? fila[3] : "";
+        estudiante.correo = fila[4] ? fila[4] : "";
+        estudiante.telefono = fila[5] ? fila[5] : "";
+        estudiantes.push_back(estudiante);
+    }
+
+    mysql_free_result(resultado);
+    return estudiantes;
+}

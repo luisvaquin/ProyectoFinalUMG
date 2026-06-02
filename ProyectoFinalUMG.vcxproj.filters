@@ -180,6 +180,30 @@
     <ClInclude Include="GestionSeccionView.h">
       <Filter>View\Admin</Filter>
     </ClInclude>
+    <ClInclude Include="GestionAsignacionDocenteView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="GestionAsignacionEstudianteView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="Actividad.h">
+      <Filter>Model\Actividad</Filter>
+    </ClInclude>
+    <ClInclude Include="ActividadDAO.h">
+      <Filter>Model\Actividad</Filter>
+    </ClInclude>
+    <ClInclude Include="GestionActividadView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
+    <ClInclude Include="NotaActividadDAO.h">
+      <Filter>Model\NotaActividad</Filter>
+    </ClInclude>
+    <ClInclude Include="NotaActividad.h">
+      <Filter>Model\NotaActividad</Filter>
+    </ClInclude>
+    <ClInclude Include="GestionNotaActividadView.h">
+      <Filter>View\Admin</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -249,6 +273,24 @@
       <Filter>View\Admin</Filter>
     </ClCompile>
     <ClCompile Include="GestionSeccionView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionAsignacionDocenteView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionAsignacionEstudianteView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="ActividadDAO.cpp">
+      <Filter>Model\Actividad</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionActividadView.cpp">
+      <Filter>View\Admin</Filter>
+    </ClCompile>
+    <ClCompile Include="NotaActividadDAO.cpp">
+      <Filter>Model\NotaActividad</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionNotaActividadView.cpp">
       <Filter>View\Admin</Filter>
     </ClCompile>
   </ItemGroup>

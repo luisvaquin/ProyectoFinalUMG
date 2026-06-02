@@ -1,7 +1,9 @@
-#pragma once
+﻿#pragma once
 #include "../ProyectoFinalUMG/Usuario.h"
 #include "../ProyectoFinalUMG/CatedraticoDAO.h"
 #include "../ProyectoFinalUMG/AsignacionDocenteDAO.h"
+#include "../ProyectoFinalUMG/GestionActividadView.h"
+#include "../ProyectoFinalUMG/GestionNotaActividadView.h"
 #include "../ProyectoFinalUMG/SeccionAsignadaDocente.h"
 #include "../ProyectoFinalUMG/dbConexion.h"
 #include <msclr/marshal_cppstd.h>
@@ -55,6 +57,8 @@ namespace ProyectoFinalUMG {
 		System::Windows::Forms::Label^ lblApellido;
 		System::Windows::Forms::Label^ lblCorreo;
 		System::Windows::Forms::Label^ lblEspecialidad;
+		System::Windows::Forms::Button^ btnGestionActividad;
+		System::Windows::Forms::Button^ btnGestionNotas;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ dataGridViewTextBoxColumn1;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ dataGridViewTextBoxColumn2;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ dataGridViewTextBoxColumn3;
@@ -131,6 +135,8 @@ namespace ProyectoFinalUMG {
 			this->dataGridViewTextBoxColumn3 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->dataGridViewTextBoxColumn4 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->dataGridViewTextBoxColumn5 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->btnGestionActividad = (gcnew System::Windows::Forms::Button());
+			this->btnGestionNotas = (gcnew System::Windows::Forms::Button());
 			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvSecciones))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
@@ -237,6 +243,26 @@ namespace ProyectoFinalUMG {
 			this->dataGridViewTextBoxColumn5->HeaderText = L"Estado";
 			this->dataGridViewTextBoxColumn5->Name = L"dataGridViewTextBoxColumn5";
 			// 
+			// btnGestionActividad
+			// 
+			this->btnGestionActividad->Location = System::Drawing::Point(35, 280);
+			this->btnGestionActividad->Name = L"btnGestionActividad";
+			this->btnGestionActividad->Size = System::Drawing::Size(170, 28);
+			this->btnGestionActividad->TabIndex = 8;
+			this->btnGestionActividad->Text = L"Gestionar Actividades";
+			this->btnGestionActividad->UseVisualStyleBackColor = true;
+			this->btnGestionActividad->Click += gcnew System::EventHandler(this, &MenuCatedraticoView::btnGestionActividad_Click);
+			// 
+			// btnGestionNotas
+			// 
+			this->btnGestionNotas->Location = System::Drawing::Point(220, 280);
+			this->btnGestionNotas->Name = L"btnGestionNotas";
+			this->btnGestionNotas->Size = System::Drawing::Size(170, 28);
+			this->btnGestionNotas->TabIndex = 9;
+			this->btnGestionNotas->Text = L"Gestionar Notas";
+			this->btnGestionNotas->UseVisualStyleBackColor = true;
+			this->btnGestionNotas->Click += gcnew System::EventHandler(this, &MenuCatedraticoView::btnGestionNotas_Click);
+			// 
 			// pictureBox1
 			// 
 			this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
@@ -244,7 +270,7 @@ namespace ProyectoFinalUMG {
 			this->pictureBox1->Name = L"pictureBox1";
 			this->pictureBox1->Size = System::Drawing::Size(98, 93);
 			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
-			this->pictureBox1->TabIndex = 8;
+			this->pictureBox1->TabIndex = 10;
 			this->pictureBox1->TabStop = false;
 			// 
 			// MenuCatedraticoView
@@ -253,6 +279,8 @@ namespace ProyectoFinalUMG {
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(900, 500);
 			this->Controls->Add(this->pictureBox1);
+			this->Controls->Add(this->btnGestionNotas);
+			this->Controls->Add(this->btnGestionActividad);
 			this->Controls->Add(this->dgvSecciones);
 			this->Controls->Add(this->lblEspecialidad);
 			this->Controls->Add(this->lblCorreo);
@@ -270,5 +298,15 @@ namespace ProyectoFinalUMG {
 
 		}
 #pragma endregion
+	private: System::Void btnGestionActividad_Click(System::Object^ sender, System::EventArgs^ e) {
+		ProyectoFinalUMG::GestionActividadView^ vista =
+			gcnew ProyectoFinalUMG::GestionActividadView(correoUsuario, rolUsuario, db);
+		vista->ShowDialog();
+	}
+	private: System::Void btnGestionNotas_Click(System::Object^ sender, System::EventArgs^ e) {
+		ProyectoFinalUMG::GestionNotaActividadView^ vista =
+			gcnew ProyectoFinalUMG::GestionNotaActividadView(correoUsuario, rolUsuario, db);
+		vista->ShowDialog();
+	}
 	};
 }

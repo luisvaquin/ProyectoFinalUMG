@@ -1,7 +1,8 @@
-#include "AsignacionDocenteDAO.h"
+﻿#include "AsignacionDocenteDAO.h"
 #include <mysql.h>
 #include <string>
 #include <cstdlib>
+#include <iostream>
 
 using namespace std;
 
@@ -46,4 +47,25 @@ vector<SeccionAsignadaDocente> AsignacionDocenteDAO::obtenerSeccionesPorCatedrat
 
     mysql_free_result(resultado);
     return secciones;
+}
+
+bool AsignacionDocenteDAO::insertar(int idCatedratico, int idSeccion, string estado) {
+    MYSQL* conexion = db.obtenerConexion();
+
+    if (conexion == nullptr) {
+        return false;
+    }
+
+    string consulta =
+        "INSERT INTO AsignacionDocente (idCatedratico, idSeccion, fechaAsignacion, estado) VALUES (" +
+        to_string(idCatedratico) + ", " +
+        to_string(idSeccion) + ", CURDATE(), '" +
+        estado + "')";
+
+    if (mysql_query(conexion, consulta.c_str()) != 0) {
+        cout << "Error MySQL al insertar asignacion docente: " << mysql_error(conexion) << endl;
+        return false;
+    }
+
+    return true;
 }
